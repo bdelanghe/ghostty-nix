@@ -2,17 +2,16 @@
 
 Ghostty's configuration, as a home-manager module.
 
-Extracted 2026-08-28 from `bdelanghe/home`'s `programs/ghostty.nix`, where it
-was an inline module in a single-consumer config. It lives here now with
-options around it, so the machine-specific parts (the `command`, the font, the
-keybinds) are arguments rather than edits.
+Extracted 2026-08-28 from an inline module in a single-consumer config. It
+lives here now with options around it, so the machine-specific parts (the
+`command`, the font, the keybinds) are arguments rather than edits.
 
 ## What this is not
 
 This does **not** package Ghostty. On macOS the application is not buildable
-from nixpkgs, so it comes from the Homebrew cask declared in
-`bdelanghe/darwin` (`brew.nix`), and `programs.ghostty.package` is `null`. The
-app and its config stay in separate layers on purpose: system vs user.
+from nixpkgs, so it comes from the Homebrew cask, installed by the system
+configuration, and `programs.ghostty.package` is `null`. The app and its config
+stay in separate layers on purpose: system vs user.
 
 It also does not write `~/.config/ghostty/config`. Home Manager's own
 `programs.ghostty` module does that; this module only supplies its `settings`.
@@ -65,10 +64,9 @@ programs.ghostty.settings.theme = "nord";    # adds a key the module never sets
 **`command = "zsh -l -c lobby"`** — every surface opens the lobby roster rather
 than a bare shell. The `-l` is load-bearing: Ghostty runs `command` itself, and
 a non-login shell never sources `hm-session-vars`, so a lobby started that way
-spawns a daemon with no `ANTHROPIC_BASE_URL` and no `OTEL_*`. Every agent
-session beneath it would then bypass llm-proxy and export at the 60s default —
-and because the daemon is spawned once and its keepers inherit its environment,
-that impoverished env outlives the window that created it.
+spawns a daemon without the session variables home-manager sets. Because the
+daemon is spawned once and its keepers inherit its environment, that
+impoverished env outlives the window that created it.
 
 `command` covers every surface (windows, tabs, splits, quick terminal); Ghostty
 1.3.1 has no per-surface override. Renaming the key to `initial-command` limits
@@ -86,8 +84,3 @@ lobby → the terminal application). The innermost application's native bindings
 are the fixed point; when one is shadowed, the fix belongs in the outer layer.
 Ghostty's `unbind` only forwards a key to the child if it is printable, so
 unbinding a chord makes it dead rather than passing it through.
-
-## Related
-
-- `bdelanghe/home` — consumes this module.
-- `bdelanghe/darwin` — installs the Ghostty cask.

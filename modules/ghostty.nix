@@ -108,12 +108,11 @@ in
         #
         # The `zsh -l` is load-bearing, not ceremony. Ghostty runs `command`
         # itself, and a non-login shell never sources hm-session-vars — so a
-        # lobby started that way spawns a daemon with no ANTHROPIC_BASE_URL and
-        # no OTEL_*, and every claude session beneath it bypasses llm-proxy and
-        # exports at the 60s default. The daemon is spawned once and its keepers
-        # inherit its environment, so that impoverished env would outlive the
-        # window that created it. A login shell is what the bare `$SHELL`
-        # default gave us for free, and what this has to keep giving.
+        # lobby started that way spawns a daemon without the session variables
+        # home-manager sets. The daemon is spawned once and its keepers inherit
+        # its environment, so that impoverished env would outlive the window
+        # that created it. A login shell is what the bare `$SHELL` default gave
+        # us for free, and what this has to keep giving.
         #
         # `command` covers every surface — windows, tabs, splits and the quick
         # terminal; Ghostty 1.3.1 has no per-surface override (`new_window`
