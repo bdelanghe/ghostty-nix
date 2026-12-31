@@ -41,7 +41,7 @@ programs.ghostty-nix.enable = true;
 | `programs.ghostty-nix.fontFamily` | str | `"JetBrainsMono Nerd Font Mono"` |
 | `programs.ghostty-nix.fontSize` | int | `14` |
 | `programs.ghostty-nix.padding` | int | `10` |
-| `programs.ghostty-nix.keybinds` | list of str | the seven bindings below |
+| `programs.ghostty-nix.keybinds` | list of str | `global:cmd+grave_accent=toggle_quick_terminal`, `cmd+c=copy_to_clipboard` |
 
 Two notes on the options rather than the defaults. `padding` deliberately
 collapses `window-padding-x` and `window-padding-y`, which Ghostty sets
