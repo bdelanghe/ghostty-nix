@@ -73,8 +73,9 @@ impoverished env outlives the window that created it.
 it to the first surface at startup, if an instant scratch shell on
 <code>cmd+`</code> is worth more than a lobby everywhere.
 
-**High contrast** — pure black on white, fully opaque, `minimum-contrast = 3`
-so no theme colour can go muddy, `window-colorspace = display-p3`.
+**High contrast** — off-white (`#e4e4e4`) on near-black (`#0e0e0e`), fully
+opaque, `minimum-contrast = 3` so no theme colour can go muddy,
+`window-colorspace = display-p3`.
 
 **Low motion** — no cursor blink, no resize-overlay flash, zero-duration quick
 terminal, `window-save-state = always` for deterministic relaunch.
