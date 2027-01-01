@@ -1,0 +1,33 @@
+# Evaluates a home-manager configuration that enables the module.
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths: [.github/workflows/check.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: DeterminateSystems/determinate-nix-action@629b284231c2a82554b724e357e47fc6020833c8 # v3
+      - name: Evaluate the module in a home-manager configuration
+        run: |
+          nix eval --impure --raw --expr '
+            let
+              nixpkgs = builtins.getFlake "github:nixos/nixpkgs/f205b5574fd0cb7da5b702a2da51507b7f4fdd1b";
+              home-manager = builtins.getFlake "github:nix-community/home-manager/a2e23ee8f8699f8971b4fde86efc1b7ec1e19681";
+              module = (builtins.getFlake (toString ./.)).homeManagerModules.default;
+            in (home-manager.lib.homeManagerConfiguration {
+              pkgs = nixpkgs.legacyPackages.x86_64-linux;
+              modules = [ module {
+                home = { username = "ci"; homeDirectory = "/home/ci"; stateVersion = "24.11"; };
+                programs.ghostty-nix.enable = true;
+              } ];
+            }).activationPackage.drvPath'
