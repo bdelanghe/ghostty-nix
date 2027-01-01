@@ -1,4 +1,4 @@
-# Evaluates a home-manager configuration that enables the module.
+# Evaluates (never builds) a macOS home-manager configuration that enables the module.
 name: check
 on:
   push:
@@ -25,9 +25,9 @@ jobs:
               home-manager = builtins.getFlake "github:nix-community/home-manager/a2e23ee8f8699f8971b4fde86efc1b7ec1e19681";
               module = (builtins.getFlake (toString ./.)).homeManagerModules.default;
             in (home-manager.lib.homeManagerConfiguration {
-              pkgs = nixpkgs.legacyPackages.x86_64-linux;
+              pkgs = nixpkgs.legacyPackages.aarch64-darwin;
               modules = [ module {
-                home = { username = "ci"; homeDirectory = "/home/ci"; stateVersion = "24.11"; };
+                home = { username = "ci"; homeDirectory = "/Users/ci"; stateVersion = "24.11"; };
                 programs.ghostty-nix.enable = true;
               } ];
             }).activationPackage.drvPath'
